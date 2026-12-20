@@ -1,0 +1,685 @@
+:root {
+  --bg-velvet: #120a10;
+  --bg-burgundy: #241218;
+  --bg-espresso: #2d1812;
+  --sun-gold: #fbd36b;
+  --champagne: #e6b97a;
+  --champagne-soft: #f7e1b5;
+  --honey-amber: #e69822;
+  --ivory: #fff8ee;
+  --ivory-muted: rgba(255, 248, 238, 0.74);
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-italic: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 44%, var(--bg-burgundy) 0%, var(--bg-velvet) 72%);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Main full-bleed stage container */
+.flower-experience {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 75% 58% at 50% 44%, rgba(230, 152, 34, 0.14) 0%, rgba(36, 18, 24, 0.3) 56%, transparent 100%),
+    linear-gradient(180deg, #160c12 0%, #120a10 52%, #1d1014 100%);
+}
+
+@supports (height: 100dvh) {
+  .flower-experience {
+    height: 100dvh;
+  }
+}
+
+.velvet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(251, 211, 107, 0.09) 0%, transparent 48%),
+    radial-gradient(circle at 22% 18%, rgba(230, 152, 34, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 80% 78%, rgba(196, 109, 27, 0.09) 0%, transparent 45%);
+}
+
+/* Full-bleed WebGL Stage */
+.gl-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+#sunflower-gl,
+#quote-overlay {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#sunflower-gl {
+  cursor: grab;
+  touch-action: none;
+}
+
+#sunflower-gl:active {
+  cursor: grabbing;
+}
+
+#quote-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Soft candlelit vignette so the sunflower radiates inside warm velvet depth */
+.candle-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 76% 62% at 50% 46%, rgba(251, 211, 107, 0.08) 0%, rgba(36, 18, 24, 0.08) 46%, rgba(18, 10, 16, 0.56) 100%),
+    linear-gradient(180deg, rgba(18, 10, 16, 0.68) 0%, rgba(18, 10, 16, 0.04) 22%, rgba(18, 10, 16, 0.02) 66%, rgba(18, 10, 16, 0.84) 100%);
+}
+
+/* Romantic Header Overlay */
+.flower-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.header-text {
+  max-width: min(76vw, 460px);
+  text-shadow: 0 2px 18px rgba(10, 4, 8, 0.92);
+}
+
+.header-eyebrow {
+  margin: 0 0 3px;
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(13px, 2.2vw, 15px);
+  letter-spacing: 0.08em;
+  color: var(--sun-gold);
+  opacity: 0.95;
+}
+
+.header-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(20px, 4.7vw, 29px);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+/* Whisper-quiet translucent icon pills */
+.micro-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.icon-pill {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 211, 107, 0.28);
+  background: rgba(20, 10, 16, 0.48);
+  color: rgba(255, 248, 238, 0.86);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.25s ease;
+}
+
+.icon-pill:hover {
+  background: rgba(54, 30, 18, 0.72);
+  border-color: rgba(251, 211, 107, 0.62);
+  color: var(--champagne-soft);
+  transform: translateY(-1px);
+}
+
+.icon-pill:active {
+  transform: scale(0.94);
+}
+
+.icon-pill:focus-visible {
+  outline: 2px solid var(--sun-gold);
+  outline-offset: 2px;
+}
+
+.icon-pill .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.icon-pill .icon-pause {
+  display: none;
+}
+
+.icon-pill.is-playing .icon-play {
+  display: none;
+}
+
+.icon-pill.is-playing .icon-pause {
+  display: block;
+}
+
+.icon-pill--reset {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.86);
+}
+
+body.has-interacted .icon-pill--reset {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+body.webgl-fallback-active .micro-controls {
+  display: none;
+}
+
+/* Bottom romantic overlay: hint + bloom caption + glowing CTA */
+.flower-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px max(18px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.gesture-hint {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 211, 107, 0.2);
+  background: rgba(18, 10, 16, 0.44);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(255, 248, 238, 0.76);
+  text-align: center;
+  max-width: 100%;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+body.has-interacted .gesture-hint,
+body.webgl-fallback-active .gesture-hint {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.bloom-caption {
+  width: 100%;
+  max-width: min(100%, 420px);
+  overflow-wrap: break-word;
+  padding: 11px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(251, 211, 107, 0.3);
+  background: linear-gradient(145deg, rgba(42, 22, 18, 0.68) 0%, rgba(18, 10, 16, 0.76) 100%);
+  box-shadow:
+    0 10px 30px rgba(8, 3, 6, 0.56),
+    inset 0 1px 0 rgba(255, 248, 238, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bloom-caption.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bloom-caption.is-soft {
+  opacity: 0.56;
+  transform: translateY(2px);
+}
+
+.bloom-caption__text {
+  margin: 0;
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(13px, 2.4vw, 15px);
+  line-height: 1.45;
+  color: var(--ivory);
+  text-shadow: 0 1px 10px rgba(10, 4, 8, 0.78);
+}
+
+/* Prominent glowing golden-amber CTA (standalone mode) */
+.cta-wrap {
+  pointer-events: auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cta-btn {
+  position: relative;
+  appearance: none;
+  overflow: hidden;
+  border: 1px solid rgba(255, 242, 204, 0.72);
+  border-radius: 999px;
+  padding: 13px 26px;
+  min-width: min(86vw, 290px);
+  background: linear-gradient(135deg, #fce28c 0%, #f0bd4d 46%, #cc871c 100%);
+  color: #26120c;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow:
+    0 10px 28px rgba(240, 189, 77, 0.36),
+    0 0 24px rgba(230, 152, 34, 0.22),
+    inset 0 1px 0 rgba(255, 252, 238, 0.76);
+  transition: transform 0.22s ease, box-shadow 0.25s ease, filter 0.22s ease;
+  animation: ctaGlow 3.6s ease-in-out infinite;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 14px 34px rgba(240, 189, 77, 0.5),
+    0 0 32px rgba(230, 152, 34, 0.3),
+    inset 0 1px 0 rgba(255, 252, 245, 0.88);
+}
+
+.cta-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.cta-btn:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+}
+
+.cta-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 252, 242, 0.5) 46%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  animation: ctaSweep 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cta-label {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes ctaGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 10px 28px rgba(240, 189, 77, 0.34),
+      0 0 22px rgba(230, 152, 34, 0.18),
+      inset 0 1px 0 rgba(255, 250, 235, 0.68);
+  }
+  50% {
+    box-shadow:
+      0 12px 34px rgba(240, 189, 77, 0.52),
+      0 0 30px rgba(230, 152, 34, 0.3),
+      inset 0 1px 0 rgba(255, 252, 240, 0.86);
+  }
+}
+
+@keyframes ctaSweep {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Whisper-thin golden hairline progress along the very bottom */
+.hairline-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 248, 238, 0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hairline-progress__fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--honey-amber) 0%, var(--sun-gold) 68%, #fef08a 100%);
+  box-shadow: 0 0 8px rgba(251, 211, 107, 0.72);
+  transition: width 0.12s linear;
+}
+
+body.webgl-fallback-active .hairline-progress {
+  display: none;
+}
+
+/* =========================================================
+   GRACEFUL SVG/CSS SUNFLOWER FALLBACK (when WebGL is unavailable)
+   ========================================================= */
+.sunflower-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 84px 24px 175px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(230, 152, 34, 0.2) 0%, rgba(36, 18, 24, 0.88) 46%, #120a10 86%);
+}
+
+body.webgl-fallback-active #sunflower-gl,
+body.webgl-fallback-active #quote-overlay {
+  display: none;
+}
+
+body.webgl-fallback-active .sunflower-fallback {
+  display: flex;
+}
+
+.fallback-flower-wrap {
+  position: relative;
+  width: min(58vw, 250px);
+  aspect-ratio: 280 / 340;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: gentleFloat 5.6s ease-in-out infinite;
+}
+
+.fallback-halo {
+  position: absolute;
+  width: 96%;
+  height: 68%;
+  top: 4%;
+  left: 2%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.28) 0%, rgba(230, 152, 34, 0.18) 46%, transparent 74%);
+  filter: blur(20px);
+  animation: haloPulse 4.4s ease-in-out infinite;
+}
+
+.fallback-flower-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 16px 34px rgba(10, 4, 6, 0.72));
+}
+
+.svg-bloom {
+  transform-origin: 0 0;
+  animation: bloomBreath 5.2s ease-in-out infinite;
+}
+
+.svg-petals-outer {
+  transform-origin: 0 0;
+  animation: petalSpinSlow 36s linear infinite;
+}
+
+.svg-petals-inner {
+  transform-origin: 0 0;
+  animation: petalSpinReverse 42s linear infinite;
+}
+
+.fallback-message {
+  margin: 8px 0 0;
+  max-width: 290px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 3vw, 19px);
+  line-height: 1.35;
+  color: var(--champagne-soft);
+  text-shadow: 0 2px 14px rgba(10, 4, 8, 0.85);
+}
+
+.fallback-embers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ember {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6 0%, #fbd36b 55%, transparent 100%);
+  opacity: 0;
+  animation: emberRise 7s ease-in-out infinite;
+}
+
+.ember.e1 { left: 18%; bottom: 22%; animation-delay: 0s; }
+.ember.e2 { left: 32%; bottom: 16%; animation-delay: 1.4s; width: 4px; height: 4px; }
+.ember.e3 { left: 68%; bottom: 18%; animation-delay: 0.7s; }
+.ember.e4 { left: 82%; bottom: 28%; animation-delay: 2.3s; width: 6px; height: 6px; }
+.ember.e5 { left: 48%; bottom: 14%; animation-delay: 3.1s; width: 4px; height: 4px; }
+.ember.e6 { left: 58%; bottom: 25%; animation-delay: 4.2s; }
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes haloPulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes bloomBreath {
+  0%, 100% { transform: scale(0.985); }
+  50% { transform: scale(1.028); }
+}
+
+@keyframes petalSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes petalSpinReverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes emberRise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  25% { opacity: 0.85; }
+  80% { opacity: 0.45; }
+  100% { transform: translateY(-170px) scale(1.1); opacity: 0; }
+}
+
+/* =========================================================
+   EMBED MODE (?embed=1 or inside iframe) — single button, zero scrollbars
+   ========================================================= */
+body.is-embed .flower-header {
+  padding: 12px 14px 8px;
+}
+
+body.is-embed .header-eyebrow {
+  font-size: 12px;
+  margin-bottom: 1px;
+}
+
+body.is-embed .header-title {
+  font-size: clamp(19px, 5.2vw, 24px);
+}
+
+body.is-embed .icon-pill {
+  width: 30px;
+  height: 30px;
+}
+
+body.is-embed .icon-pill .icon {
+  width: 13px;
+  height: 13px;
+}
+
+body.is-embed .flower-footer {
+  gap: 7px;
+  padding: 8px 14px 14px;
+}
+
+body.is-embed .gesture-hint {
+  font-size: 10.5px;
+  padding: 4px 10px;
+}
+
+body.is-embed .bloom-caption {
+  padding: 8px 14px;
+  border-radius: 13px;
+}
+
+body.is-embed .bloom-caption__text {
+  font-size: 12px;
+  line-height: 1.38;
+}
+
+body.is-embed .cta-wrap {
+  display: none;
+}
+
+body.is-embed .sunflower-fallback {
+  padding: 66px 18px 92px;
+}
+
+body.is-embed .fallback-flower-wrap {
+  width: min(46vw, 186px);
+}
+
+body.is-embed .fallback-message {
+  font-size: 15px;
+}
+
+/* Small height / compact phone adjustments */
+@media (max-height: 540px) {
+  .flower-header {
+    padding: 10px 14px 6px;
+  }
+
+  .header-title {
+    font-size: 19px;
+  }
+
+  .flower-footer {
+    gap: 6px;
+    padding: 6px 12px 12px;
+  }
+
+  .bloom-caption {
+    padding: 7px 12px;
+  }
+
+  .bloom-caption__text {
+    font-size: 11.5px;
+  }
+
+  .cta-btn {
+    padding: 10px 20px;
+    font-size: 12.5px;
+  }
+
+  .fallback-flower-wrap {
+    width: min(40vw, 154px);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .cta-btn,
+  .cta-shimmer,
+  .fallback-flower-wrap,
+  .fallback-halo,
+  .svg-bloom,
+  .svg-petals-outer,
+  .svg-petals-inner,
+  .ember {
+    animation: none !important;
+  }
+
+  .bloom-caption,
+  .gesture-hint {
+    transition-duration: 0.01ms !important;
+  }
+
+  .ember {
+    opacity: 0.4;
+  }
+}
