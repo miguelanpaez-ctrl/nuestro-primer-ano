@@ -1537,7 +1537,7 @@
 
     const descriptionParts = [
       CFG.calendario.descripcionExtra,
-      `Dress code: ${CFG.cita.dressCode}`
+      `${CFG.final.etiquetaDressCode}: ${CFG.cita.dressCode}`
     ];
     if (state.sealedWish) {
       descriptionParts.push(`Deseo sellado para el Año Dos: ${state.sealedWish}`);

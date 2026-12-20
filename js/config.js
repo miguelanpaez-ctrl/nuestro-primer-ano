@@ -28,7 +28,7 @@ window.ANIVERSARIO_CONFIG = {
     horaTexto: "4:00 PM",
     fechaISOInicio: "2026-12-20T16:00:00-05:00",
     fechaISOFin: "2026-12-20T18:30:00-05:00",
-    dressCode: "Ponte ese outfit con el que te sientes increíble — elegante pero cómoda ✨",
+    dressCode: "Nuestra mesa ya nos espera… solo dame la mano y disfruta esta tarde conmigo 🤎",
     pistaSecreta: "Ubicación secreta · Pista: un rinconcito de Italia 🇮🇹"
   },
 
@@ -187,7 +187,7 @@ window.ANIVERSARIO_CONFIG = {
     etiquetaCurso: "Il Gran Finale · La Invitación",
     titulo: "Tu invitación de aniversario",
     subtituloAntes: "Raspa el dorado con tu dedo (o cursor) para descubrir el plan que preparé para ti",
-    subtituloDespues: "¡Sorpresa revelada! Guarda la fecha, mi niña 🤎",
+    subtituloDespues: "¡Sorpresa revelada! Ya casi llegamos, mi niña 🤎",
     textoFoilPrincipal: "Raspa aquí con tu dedo ✨",
     textoFoilSecundario: "Invitación reservada · 20 · 12 · 2026",
     selloInvitacion: "INVITACIÓN OFICIAL · AÑO I",
@@ -195,8 +195,8 @@ window.ANIVERSARIO_CONFIG = {
     etiquetaFecha: "Cuándo",
     etiquetaHora: "Hora",
     etiquetaLugar: "Dónde",
-    etiquetaDressCode: "Dress code",
-    notaFinal: "Solo tráete a ti, tu sonrisa y ganas de celebrar nuestro primer año juntos. Yo me encargo de todo lo demás 🤎.",
+    etiquetaDressCode: "Para este momento",
+    notaFinal: "Ya estás aquí, preciosa como siempre, y hoy toda esta tarde es para celebrar nuestro primer año juntos 🤎.",
     botonCalendario: "Guardar en mi calendario 📅",
     botonWhatsApp: "Confirmar por WhatsApp 💬",
     botonCopiar: "Copiar mensaje 📋",
