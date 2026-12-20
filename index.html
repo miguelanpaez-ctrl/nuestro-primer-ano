@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#120a10">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Una Storia D'Amore — Capítulo I (20·12·2025 — 20·12·2026)</title>
+
+  <!-- Vista previa romántica al compartir el enlace -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Una Storia D'Amore — Capítulo I 🤎">
+  <meta property="og:description" content="365 días contigo, mi niña. Abre tu sobre cuando estés lista…">
+
+  <!-- Tipografías editoriales con fallbacks elegantes del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- Lienzo ambiental de brasas doradas y estrellas suaves -->
+  <canvas id="embers-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- Barra superior flotante: progreso de capítulos + control de melodía -->
+    <header class="top-pill-bar" id="top-bar" aria-label="Navegación de capítulos">
+      <nav class="chapter-dots" id="chapter-dots" aria-label="Capítulos desbloqueados">
+        <button type="button" class="chapter-dot active unlocked" data-stage="0" aria-label="Portada: El sobre"
+          title="Portada">✦</button>
+        <button type="button" class="chapter-dot" data-stage="1" aria-label="Capítulo I: La Carta"
+          title="Antipasto · La Carta">I</button>
+        <button type="button" class="chapter-dot" data-stage="2" aria-label="Capítulo II: Nuestro Cielo"
+          title="Primo · Nuestro Cielo">II</button>
+        <button type="button" class="chapter-dot" data-stage="3" aria-label="Capítulo III: Nuestra Cápsula"
+          title="Secondo · Nuestra Cápsula">III</button>
+        <button type="button" class="chapter-dot" data-stage="4" aria-label="Capítulo IV: El Girasol"
+          title="Dolce · El Girasol">IV</button>
+        <button type="button" class="chapter-dot" data-stage="5" aria-label="Última sección"
+          title="Última sección">V</button>
+      </nav>
+
+      <button type="button" class="audio-toggle" id="audio-toggle" aria-pressed="false"
+        aria-label="Activar melodía suave">
+        <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="audio-label" id="audio-label">Música</span>
+      </button>
+    </header>
+
+    <div class="stage-viewport">
+      <!-- ================= ETAPA 0: PORTADA / SOBRE SELLADO ================= -->
+      <section class="stage active stage-cover" id="stage-0" aria-labelledby="cover-title">
+        <p class="cover-kicker" id="cover-kicker">Una Storia D'Amore</p>
+        <h1 class="cover-title" id="cover-title">Capítulo I · 365 días contigo</h1>
+        <p class="cover-subtitle" id="cover-subtitle"></p>
+
+        <!-- Contador en vivo desde fechaInicio -->
+        <div class="timer-card" aria-live="off">
+          <p class="timer-label" id="timer-label">Tiempo juntos</p>
+          <div class="timer-grid" id="timer-grid">
+            <div class="timer-unit hidden" id="timer-years-wrap">
+              <span class="timer-value" id="timer-years">0</span>
+              <span class="timer-unit-name" id="timer-years-name">año</span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-value" id="timer-days">0</span>
+              <span class="timer-unit-name" id="timer-days-name">días</span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-value" id="timer-hours">00</span>
+              <span class="timer-unit-name">horas</span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-value" id="timer-mins">00</span>
+              <span class="timer-unit-name">min</span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-value" id="timer-secs">00</span>
+              <span class="timer-unit-name">seg</span>
+            </div>
+          </div>
+          <p class="timer-subnote" id="timer-subnote"></p>
+        </div>
+
+        <!-- Sobre marfil con sello de lacre -->
+        <div class="envelope-scene" id="envelope-scene" role="button" tabindex="0"
+          aria-label="Abrir sobre con sello de cera">
+          <div class="envelope-aura" aria-hidden="true"></div>
+          <div class="envelope">
+            <div class="envelope-back"></div>
+
+            <div class="envelope-letter-preview">
+              <strong id="envelope-preview-title"></strong>
+              <small id="envelope-preview-sub"></small>
+            </div>
+
+            <!-- Bolsillo frontal SVG -->
+            <svg class="envelope-pocket" viewBox="0 0 300 208" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,0 150,112 0,208" fill="#e8d6c4" />
+              <polygon points="300,0 150,112 300,208" fill="#e1ccb8" />
+              <polygon points="0,208 150,98 300,208" fill="#f3e5d7" />
+              <polyline points="0,208 150,98 300,208" fill="none" stroke="rgba(255,250,244,0.68)" stroke-width="1.5" />
+              <polyline points="0,0 150,112 300,0" fill="none" stroke="rgba(184,132,63,0.22)" stroke-width="1" />
+            </svg>
+
+            <!-- Solapa superior animada -->
+            <svg class="envelope-flap" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,0 300,0 150,116" fill="#f8ede2" />
+              <polyline points="0,0 150,116 300,0" fill="none" stroke="rgba(184,132,63,0.42)" stroke-width="1.6" />
+            </svg>
+
+            <button type="button" class="wax-seal" id="wax-seal-btn" aria-label="Tocar sello de lacre para abrir">
+              <span class="wax-seal-heart" aria-hidden="true">🤎</span>
+              <span class="wax-seal-monogram" aria-hidden="true">I</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="cover-hint" id="cover-hint"></p>
+        <p class="cover-date-tag" id="cover-date-tag">20 · 12 · 2025 — 20 · 12 · 2026</p>
+      </section>
+
+      <!-- ================= ETAPA 1: ANTIPASTO — LA CARTA ================= -->
+      <section class="stage" id="stage-1" aria-labelledby="letter-salutation">
+        <article class="paper-card">
+          <div class="letter-top">
+            <span class="course-badge course-badge--on-paper" id="letter-course-badge"></span>
+            <span class="letter-date" id="letter-date"></span>
+          </div>
+
+          <h2 class="letter-salutation" id="letter-salutation"></h2>
+
+          <div class="letter-body" id="letter-body"></div>
+
+          <div class="letter-progress-dots" id="letter-progress-dots" aria-hidden="true"></div>
+
+          <div class="letter-signature" id="letter-signature"></div>
+
+          <div class="letter-actions">
+            <button type="button" class="btn btn-burgundy" id="letter-next-btn"></button>
+            <button type="button" class="btn btn-gold hidden" id="to-constellation-btn"></button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= ETAPA 2: PRIMO — NUESTRO CIELO ================= -->
+      <section class="stage" id="stage-2" aria-labelledby="constellation-title">
+        <div class="velvet-panel">
+          <header class="stage-header">
+            <span class="course-badge" id="constellation-course-badge"></span>
+            <h2 id="constellation-title"></h2>
+            <p id="constellation-subtitle"></p>
+            <div class="star-counter-pill" id="star-counter" aria-live="polite">✨ 0 / 8 estrellas</div>
+          </header>
+
+          <div class="constellation-box" id="constellation-box">
+            <svg class="constellation-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldRoseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f5d8a8" />
+                  <stop offset="52%" stop-color="#e6b97a" />
+                  <stop offset="100%" stop-color="#e07a8b" />
+                </linearGradient>
+              </defs>
+
+              <!-- Polvo de estrellas decorativo -->
+              <circle class="bg-dust" cx="10" cy="14" r="0.6" />
+              <circle class="bg-dust" cx="22" cy="8" r="0.45" />
+              <circle class="bg-dust" cx="44" cy="12" r="0.5" />
+              <circle class="bg-dust" cx="62" cy="9" r="0.65" />
+              <circle class="bg-dust" cx="84" cy="13" r="0.5" />
+              <circle class="bg-dust" cx="92" cy="28" r="0.45" />
+              <circle class="bg-dust" cx="91" cy="64" r="0.55" />
+              <circle class="bg-dust" cx="86" cy="86" r="0.6" />
+              <circle class="bg-dust" cx="68" cy="92" r="0.45" />
+              <circle class="bg-dust" cx="32" cy="91" r="0.55" />
+              <circle class="bg-dust" cx="14" cy="82" r="0.6" />
+              <circle class="bg-dust" cx="8" cy="56" r="0.45" />
+              <circle class="bg-dust" cx="50" cy="54" r="0.45" />
+              <circle class="bg-dust" cx="36" cy="48" r="0.4" />
+              <circle class="bg-dust" cx="64" cy="48" r="0.4" />
+
+              <!-- Segmentos que unen las 8 estrellas en un corazón -->
+              <line class="constellation-line" pathLength="100" data-seg="0" x1="50" y1="86" x2="26" y2="67" />
+              <line class="constellation-line" pathLength="100" data-seg="1" x1="26" y1="67" x2="15" y2="42" />
+              <line class="constellation-line" pathLength="100" data-seg="2" x1="15" y1="42" x2="28" y2="22" />
+              <line class="constellation-line" pathLength="100" data-seg="3" x1="28" y1="22" x2="50" y2="34" />
+              <line class="constellation-line" pathLength="100" data-seg="4" x1="50" y1="34" x2="72" y2="22" />
+              <line class="constellation-line" pathLength="100" data-seg="5" x1="72" y1="22" x2="85" y2="42" />
+              <line class="constellation-line" pathLength="100" data-seg="6" x1="85" y1="42" x2="74" y2="67" />
+              <line class="constellation-line" pathLength="100" data-seg="7" x1="74" y1="67" x2="50" y2="86" />
+
+              <!-- Silueta luminosa final del corazón -->
+              <path class="heart-outline" id="heart-outline" pathLength="100"
+                d="M50 86 C27 70 11 52 15 34 C19 16 39 17 50 34 C61 17 81 16 85 34 C89 52 73 70 50 86 Z" />
+            </svg>
+            <!-- Los 8 botones de estrella se generan desde JS -->
+          </div>
+
+          <div class="star-memory-card empty" id="star-memory-card" aria-live="polite"></div>
+
+          <button type="button" class="btn btn-gold hidden" id="to-capsule-btn"></button>
+        </div>
+      </section>
+
+      <!-- ================= ETAPA 3: SECONDO — NUESTRA CÁPSULA DEL PRIMER AÑO ================= -->
+      <section class="stage" id="stage-3" aria-labelledby="capsule-title">
+        <div class="velvet-panel">
+          <header class="stage-header">
+            <span class="course-badge" id="capsule-course-badge"></span>
+            <h2 id="capsule-title"></h2>
+            <p id="capsule-subtitle"></p>
+          </header>
+
+          <!-- Cifras del primer año -->
+          <div class="capsule-stats" id="capsule-stats" aria-label="Resumen en cifras de nuestro primer año"></div>
+
+          <!-- Progreso de capítulos descubiertos -->
+          <div class="capsule-progress-bar">
+            <span class="capsule-progress-pill" id="capsule-progress-pill" aria-live="polite">✨ 0 / 4 capítulos descubiertos</span>
+          </div>
+
+          <!-- 4 tarjetas giratorias 3D -->
+          <div class="capsule-grid" id="capsule-grid"></div>
+
+          <!-- Deseo sellado opcional para el Año Dos -->
+          <div class="wish-card" id="wish-card">
+            <div class="wish-card-head">
+              <span class="wish-wax-icon" aria-hidden="true">🤎</span>
+              <div>
+                <h3 class="wish-title" id="wish-title"></h3>
+                <p class="wish-subtitle" id="wish-subtitle"></p>
+              </div>
+            </div>
+
+            <div class="wish-compose" id="wish-compose">
+              <textarea id="wish-input" class="wish-input" rows="2" maxlength="180"
+                autocomplete="off" aria-labelledby="wish-title"></textarea>
+              <button type="button" class="btn btn-burgundy" id="wish-seal-btn"></button>
+            </div>
+
+            <div class="wish-sealed-view hidden" id="wish-sealed-view">
+              <div class="wish-sealed-badge">✦ Deseo sellado para el Año Dos</div>
+              <p class="wish-sealed-text" id="wish-sealed-text"></p>
+              <button type="button" class="btn-text-link" id="wish-edit-btn"></button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-gold" id="to-rose-btn"></button>
+        </div>
+      </section>
+
+      <!-- ================= ETAPA 4: DOLCE — EL GIRASOL ================= -->
+      <section class="stage" id="stage-4" aria-labelledby="rose-title">
+        <div class="velvet-panel">
+          <header class="stage-header">
+            <span class="course-badge" id="rose-course-badge"></span>
+            <h2 id="rose-title"></h2>
+            <p id="rose-subtitle"></p>
+          </header>
+
+          <div class="rose-frame-wrap">
+            <div class="rose-loading" id="rose-loading">
+              <div class="rose-spinner" aria-hidden="true"></div>
+              <span id="rose-loading-text">Preparando tu girasol…</span>
+            </div>
+            <iframe id="rose-iframe" class="rose-iframe" title="Girasol interactivo de aniversario"
+              allow="autoplay; fullscreen"></iframe>
+          </div>
+
+          <div class="rose-actions">
+            <button type="button" class="btn btn-gold" id="to-finale-btn"></button>
+            <a class="btn btn-ghost" id="rose-standalone-link" href="girasol/index.html" target="_blank"
+              rel="noopener noreferrer"></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ETAPA 5: SECCIÓN FINAL (BLOQUEO MINIMAL + RASPADITO) ================= -->
+      <section class="stage" id="stage-5" aria-labelledby="lock-title">
+        <div class="velvet-panel">
+          <!-- Pantalla minimalista bloqueada (sin spoilers, sin contador, sin pista de hora) -->
+          <div class="finale-lock-card hidden" id="finale-lock-card">
+            <div class="lock-emblem" aria-hidden="true">
+              <span class="lock-emblem-icon">🔒</span>
+            </div>
+            <h2 class="lock-title" id="lock-title"></h2>
+            <p class="lock-subtitle" id="lock-subtitle"></p>
+
+            <button type="button" class="btn btn-ghost lock-back-btn" id="lock-back-btn"></button>
+
+            <div class="lock-footer-access">
+              <button type="button" class="btn-text-link lock-key-toggle" id="unlock-toggle-btn"
+                aria-expanded="false" aria-controls="unlock-form"></button>
+
+              <form class="unlock-form hidden" id="unlock-form" novalidate>
+                <input type="text" id="unlock-code-input" class="unlock-input" maxlength="32"
+                  autocomplete="off" autocapitalize="none" spellcheck="false"
+                  aria-label="Clave de acceso" />
+                <p class="unlock-error hidden" id="unlock-error" role="alert"></p>
+                <button type="submit" class="btn btn-gold unlock-submit-btn" id="unlock-code-btn"></button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Contenido desbloqueado (oculto y SIN datos de la sorpresa hasta desbloquear) -->
+          <div class="hidden" id="finale-unlocked-wrap">
+            <header class="stage-header">
+              <span class="course-badge" id="finale-course-badge"></span>
+              <h2 id="finale-title"></h2>
+              <p id="finale-subtitle"></p>
+            </header>
+
+            <div class="scratch-shell" id="scratch-shell">
+              <!-- Tarjeta oficial oculta bajo el papel dorado (se llena SOLO al desbloquear) -->
+              <div class="invitation-card" id="invitation-card">
+                <span class="invitation-seal-tag" id="invitation-seal-tag"></span>
+                <h3 class="invitation-restaurant" id="invitation-restaurant"></h3>
+                <p class="invitation-subtitle" id="invitation-subtitle"></p>
+                <div class="ornament-divider" aria-hidden="true">✦</div>
+
+                <div class="invitation-details">
+                  <div class="invitation-row">
+                    <span class="invitation-row-icon" aria-hidden="true">📅</span>
+                    <div>
+                      <span class="invitation-row-label" id="inv-label-date">Cuándo</span>
+                      <span class="invitation-row-value" id="inv-value-date"></span>
+                    </div>
+                  </div>
+                  <div class="invitation-row">
+                    <span class="invitation-row-icon" aria-hidden="true">🕓</span>
+                    <div>
+                      <span class="invitation-row-label" id="inv-label-time">Hora</span>
+                      <span class="invitation-row-value" id="inv-value-time"></span>
+                    </div>
+                  </div>
+                  <div class="invitation-row">
+                    <span class="invitation-row-icon" aria-hidden="true">📍</span>
+                    <div>
+                      <span class="invitation-row-label" id="inv-label-place">Dónde</span>
+                      <span class="invitation-row-value" id="inv-value-place"></span>
+                    </div>
+                  </div>
+                  <div class="invitation-row">
+                    <span class="invitation-row-icon" aria-hidden="true">✨</span>
+                    <div>
+                      <span class="invitation-row-label" id="inv-label-dress">Dress code</span>
+                      <span class="invitation-row-value" id="inv-value-dress"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="invitation-note" id="invitation-note"></p>
+              </div>
+
+              <!-- Capa metálica dorada raspable -->
+              <canvas id="scratch-canvas" class="scratch-canvas"
+                aria-label="Tarjeta raspadito dorada para descubrir la sorpresa"></canvas>
+            </div>
+
+            <div class="scratch-meter" id="scratch-meter">
+              <span id="scratch-percent-label">0% raspado</span>
+              <div class="scratch-bar" aria-hidden="true">
+                <div class="scratch-bar-fill" id="scratch-bar-fill"></div>
+              </div>
+              <button type="button" class="btn-text-link" id="reveal-accessible-btn">Revelar</button>
+            </div>
+
+            <!-- Acciones posteriores al revelado -->
+            <div class="final-actions-panel" id="final-actions-panel">
+              <div class="chosen-summary-box" id="chosen-summary-box"></div>
+
+              <div class="final-buttons-stack">
+                <button type="button" class="btn btn-gold" id="calendar-btn"></button>
+                <a class="btn btn-whatsapp" id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+                <button type="button" class="btn btn-ghost" id="copy-msg-btn"></button>
+              </div>
+
+              <div class="replay-row">
+                <button type="button" class="btn-text-link" id="replay-scratch-btn"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
